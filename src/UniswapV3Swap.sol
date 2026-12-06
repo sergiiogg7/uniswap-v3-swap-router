@@ -34,9 +34,7 @@ contract UniswapV3Swap {
 
     error ZeroAmount();
 
-    event SwapExecuted(
-        address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint256 amountOut
-    );
+    event SwapExecuted(address indexed tokenIn, address indexed tokenOut, uint256 amountIn, uint256 amountOut);
 
     constructor(address _router) {
         ROUTER = ISwapRouter(_router);

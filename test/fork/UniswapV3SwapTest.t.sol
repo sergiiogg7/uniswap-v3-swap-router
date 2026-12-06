@@ -65,8 +65,7 @@ contract UniswapV3SwapTest is Test {
 
         uint256 usdcBefore = IERC20(USDC).balanceOf(ALICE);
 
-        uint256 amountOut =
-            swapContract.swapExactInputSingle(WETH, USDC, FEE_MEDIUM, amountIn, 0);
+        uint256 amountOut = swapContract.swapExactInputSingle(WETH, USDC, FEE_MEDIUM, amountIn, 0);
 
         uint256 usdcAfter = IERC20(USDC).balanceOf(ALICE);
         vm.stopPrank();
@@ -86,8 +85,7 @@ contract UniswapV3SwapTest is Test {
 
         uint256 wethBefore = IERC20(WETH).balanceOf(ALICE);
 
-        uint256 amountIn =
-            swapContract.swapExactOutputSingle(WETH, USDC, FEE_MEDIUM, amountOut, amountInMax);
+        uint256 amountIn = swapContract.swapExactOutputSingle(WETH, USDC, FEE_MEDIUM, amountOut, amountInMax);
 
         uint256 wethAfter = IERC20(WETH).balanceOf(ALICE);
         vm.stopPrank();
@@ -105,9 +103,7 @@ contract UniswapV3SwapTest is Test {
         uint256 amountIn = 10_000e18; // 10,000 DAI
 
         // Build the path: DAI → (0.05% pool) → USDC → (0.3% pool) → WETH
-        bytes memory path = abi.encodePacked(
-            DAI, FEE_LOW, USDC, FEE_MEDIUM, WETH
-        );
+        bytes memory path = abi.encodePacked(DAI, FEE_LOW, USDC, FEE_MEDIUM, WETH);
 
         vm.startPrank(ALICE);
         IERC20(DAI).approve(address(swapContract), amountIn);
